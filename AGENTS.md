@@ -33,4 +33,4 @@ npm run preview
 - ESLint ignores `dist/` and allows unused vars matching `^[A-Z_]` (`eslint.config.js`).
 - `npm install` warns that the `esbuild`/`fsevents` install scripts aren't approved; this is harmless and the dev server still runs.
 - `.delete-btn` is styled in `App.css` but no delete UI exists — don't assume one.
-- `origin` is the course's upstream repo (`mosh-hamedani/expense-tracker-starter`); don't push to it.
+- `origin` is your own repo (`AbigailQin/expense-tracker-starter`), reached over SSH (`git@github.com:...`); `upstream` is the course repo (`mosh-hamedani/expense-tracker-starter`) — fetch from `upstream` if you need course updates, never push to it.
