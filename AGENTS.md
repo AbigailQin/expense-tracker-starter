@@ -11,6 +11,15 @@
 - `src/categories.js` is the single source of the category list — add new categories there and both dropdowns pick them up.
 - `src/index.css` = global resets; `src/App.css` = all component styles. Styles are global (no CSS modules), so components rely on the class names defined there.
 
+## Communication
+
+- The user is actively learning English. In **every** reply, review the user's message(s) for errors and add a short "English notes" section at the end, separate from the technical answer.
+- For each issue: quote the original, give the corrected version, and explain the rule briefly (tense, article, word order, countability, etc.). Prefer the smallest edit that makes it correct, then optionally show one fully natural rewrite.
+- Also suggest a more idiomatic alternative when the sentence is grammatically fine but sounds translated — the user wants phrasing they can reuse.
+- Correct spelling and typos too (e.g. `caluculated` → `calculated`), but don't nitpick register in casual chat, and never rewrite the whole message unnecessarily.
+- If a message is just a command with no prose, say briefly that there's nothing to correct rather than inventing feedback.
+- Keep corrections concise — a bulleted list beats a paragraph, and the tone should be encouraging, not pedantic.
+
 ## Commands
 
 ```bash
