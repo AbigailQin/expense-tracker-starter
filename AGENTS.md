@@ -41,5 +41,5 @@ npm run preview
 - State is in-memory only — a reload resets transactions. There is no persistence layer.
 - ESLint ignores `dist/` and allows unused vars matching `^[A-Z_]` (`eslint.config.js`).
 - `npm install` warns that the `esbuild`/`fsevents` install scripts aren't approved; this is harmless and the dev server still runs.
-- `.delete-btn` is styled in `App.css` but no delete UI exists — don't assume one.
+- Deleting is owned by `App` via `handleDelete(id)` (`setTransactions(prev => prev.filter(...))`); `TransactionList` only reports intent through an `onDelete` prop and owns the `window.confirm` prompt. There is no empty state on purpose — an empty table shows just the header.
 - `origin` is your own repo (`AbigailQin/expense-tracker-starter`), reached over SSH (`git@github.com:...`); `upstream` is the course repo (`mosh-hamedani/expense-tracker-starter`) — fetch from `upstream` if you need course updates, never push to it.

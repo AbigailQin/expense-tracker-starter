@@ -29,6 +29,10 @@ function App() {
     setTransactions(prev => [...prev, newTransaction]);
   };
 
+  const handleDelete = (id) => {
+    setTransactions(prev => prev.filter(t => t.id !== id));
+  };
+
   return (
     <div className="app">
       <h1>Finance Tracker</h1>
@@ -38,7 +42,7 @@ function App() {
 
       <TransactionForm onAdd={handleAdd} />
 
-      <TransactionList transactions={transactions} />
+      <TransactionList transactions={transactions} onDelete={handleDelete} />
     </div>
   );
 }
