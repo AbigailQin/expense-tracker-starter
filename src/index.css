@@ -1,3 +1,30 @@
+:root {
+  --paper: #f4f3fa;
+  --surface: #ffffff;
+  --ink: #201a33;
+  --ink-muted: #6a6580;
+  --ink-faint: #9a95ad;
+  --line: #e4e1ef;
+
+  --violet: #5b4bd6;
+  --violet-dark: #4738be;
+  --tangerine: #f26a3d;
+  --teal: #12a594;
+  --butter: #f2c94c;
+
+  --income-ink: #0b7a6e;
+  --income-tint: #e1f5f1;
+  --expense-ink: #b3421c;
+  --expense-tint: #fdece5;
+
+  --radius-xl: 22px;
+  --radius: 14px;
+  --radius-sm: 12px;
+
+  --font-display: "Gabarito", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,7 +32,37 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #333;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #ddd8fb;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

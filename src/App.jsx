@@ -36,14 +36,16 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Finance Tracker</h1>
-      <p className="subtitle">Track your income and expenses</p>
+      <aside className="rail">
+        <header className="masthead">
+          <h1>Finance Tracker</h1>
+          <p className="subtitle">Income, expenses, and balance in one place</p>
+        </header>
 
-      <Summary transactions={transactions} />
-
-      <CategoryChart transactions={transactions} />
-
-      <TransactionForm onAdd={handleAdd} />
+        <Summary transactions={transactions} />
+        <CategoryChart transactions={transactions} />
+        <TransactionForm onAdd={handleAdd} />
+      </aside>
 
       <TransactionList transactions={transactions} onDelete={handleDelete} />
     </div>

@@ -7,29 +7,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { categories } from "./categories";
-
-const COLORS = [
-  "#4e79a7",
-  "#f28e2b",
-  "#e15759",
-  "#76b7b2",
-  "#59a14f",
-  "#edc948",
-  "#b07aa1",
-  "#ff9da7",
-];
-
-const formatMoney = (value) =>
-  `$${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-
-// Colors follow the shared category list, so a category keeps its color
-// no matter how the amounts re-sort when transactions change.
-const colorFor = (category) => {
-  const index = categories.indexOf(category);
-  const slot = index === -1 ? categories.length : index;
-  return COLORS[slot % COLORS.length];
-};
+import { colorFor } from "./categoryColors";
+import { formatMoney } from "./format";
 
 function CategoryChart({ transactions }) {
   const totalsByCategory = transactions
@@ -57,45 +36,64 @@ function CategoryChart({ transactions }) {
     .sort((a, b) => b.value - a.value);
 
   return (
-    <div className="category-chart">
-      <h2>Spending by Category</h2>
+    <section className="category-chart panel">
+      <div className="section-head">
+        <h2>Spending by category</h2>
+        {data.length > 0 && (
+          <p className="chart-total">Total {formatMoney(totalExpenses)}</p>
+        )}
+      </div>
       {data.length === 0 ? (
-        <p className="chart-empty">No expenses yet.</p>
+        <p className="chart-empty">
+          No expenses to break down yet. Add one and the categories will show
+          up here.
+        </p>
       ) : (
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={282}>
           <BarChart
             data={data}
             layout="vertical"
-            margin={{ top: 4, right: 64, bottom: 4, left: 8 }}
+            margin={{ top: 2, right: 50, bottom: 2, left: 0 }}
           >
             <XAxis type="number" hide />
             <YAxis
               type="category"
               dataKey="name"
-              width={90}
-              tickLine={false}
+              width={100}
               axisLine={false}
+              tickLine={false}
+              tickMargin={8}
+              tick={{ fill: "#6a6580", fontSize: 12 }}
             />
             <Tooltip
-              cursor={{ fill: "#f5f5f5" }}
+              cursor={{ fill: "rgba(32, 26, 51, 0.04)" }}
+              contentStyle={{
+                background: "#201a33",
+                border: "none",
+                borderRadius: 12,
+                padding: "8px 12px",
+                boxShadow: "none",
+              }}
+              labelStyle={{ color: "#c9c4da", fontSize: 12 }}
+              itemStyle={{ color: "#ffffff", fontSize: 13, fontWeight: 600 }}
               formatter={(value, name, item) => [
                 `${formatMoney(value)} (${item.payload.share}%)`,
                 name,
               ]}
             />
-            <Bar dataKey="value" name="Spending" maxBarSize={28} radius={[0, 4, 4, 0]}>
+            <Bar dataKey="value" name="Spending" maxBarSize={18} radius={[0, 6, 6, 0]}>
               <LabelList
                 dataKey="value"
                 position="right"
                 formatter={formatMoney}
                 fontSize={12}
-                fill="#555"
+                fill="#6a6580"
               />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       )}
-    </div>
+    </section>
   );
 }
 

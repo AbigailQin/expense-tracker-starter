@@ -1,3 +1,5 @@
+import { formatMoney } from "./format";
+
 function Summary({ transactions }) {
   const totalIncome = transactions
     .filter(t => t.type === "income")
@@ -10,21 +12,30 @@ function Summary({ transactions }) {
   const balance = totalIncome - totalExpenses;
 
   return (
-    <div className="summary">
-      <div className="summary-card">
-        <h3>Income</h3>
-        <p className="income-amount">${totalIncome}</p>
+    <section className="summary" aria-label="Balance summary">
+      <div className="balance-block">
+        <p className="summary-label">Balance</p>
+        <p className="balance-amount">{formatMoney(balance)}</p>
       </div>
-      <div className="summary-card">
-        <h3>Expenses</h3>
-        <p className="expense-amount">${totalExpenses}</p>
+
+      <div className="flow-chips">
+        <div className="flow-chip flow-income">
+          <p className="flow-label">
+            <span className="flow-dot" aria-hidden="true" />
+            Income
+          </p>
+          <p className="flow-value income-amount">{formatMoney(totalIncome)}</p>
+        </div>
+        <div className="flow-chip flow-expense">
+          <p className="flow-label">
+            <span className="flow-dot" aria-hidden="true" />
+            Expenses
+          </p>
+          <p className="flow-value expense-amount">{formatMoney(totalExpenses)}</p>
+        </div>
       </div>
-      <div className="summary-card">
-        <h3>Balance</h3>
-        <p className="balance-amount">${balance}</p>
-      </div>
-    </div>
+    </section>
   );
 }
 
-export default Summary
+export default Summary;

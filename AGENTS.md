@@ -4,12 +4,14 @@
 
 - Single-page React 19 + Vite 7 app at the repo root. No router, backend, TypeScript, or tests.
 - `src/main.jsx` only mounts `<App />`.
-- `src/App.jsx` owns the `transactions` state (seed data + `handleAdd`) and the page layout. It renders `<Summary />`, `<TransactionForm />`, and `<TransactionList />`, and is the only component that calls `setTransactions`.
+- `src/App.jsx` owns the `transactions` state (seed data + `handleAdd`) and the page layout: a left `<aside className="rail">` (masthead, `<Summary />`, `<CategoryChart />`, `<TransactionForm />`) and the `<TransactionList />` sheet on the right. It is the only component that calls `setTransactions`.
 - `src/Summary.jsx` receives `transactions` and derives `totalIncome`, `totalExpenses`, and `balance` itself.
 - `src/TransactionForm.jsx` owns its own input state (`description`, `amount`, `type`, `category`) and reports up via `onAdd({ description, amount, type, category })`; `App` assigns `id` and `date`.
-- `src/TransactionList.jsx` receives `transactions`, owns the `filterType`/`filterCategory` state, and renders the filter selects plus the table.
-- `src/categories.js` is the single source of the category list — add new categories there and both dropdowns pick them up.
-- `src/index.css` = global resets; `src/App.css` = all component styles. Styles are global (no CSS modules), so components rely on the class names defined there.
+- `src/TransactionList.jsx` receives `transactions`, owns the `filterType`/`filterCategory` state, and renders the category filter tabs, the type toggle, and the table.
+- `src/categories.js` is the single source of the category list — add new categories there and the form, filter tabs, and chart all pick them up.
+- `src/categoryColors.js` maps each category to its colour (by its index in `categories.js`); the chart bars, filter tabs, and table chips all read from it.
+- `src/format.js` holds `formatMoney` / `formatDate`, shared by the summary, chart, and table.
+- `src/index.css` = design tokens + global resets; `src/App.css` = all component styles. Styles are global (no CSS modules), so components rely on the class names defined there.
 
 ## Communication
 
